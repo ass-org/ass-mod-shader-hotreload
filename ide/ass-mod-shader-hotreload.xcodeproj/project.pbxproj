@@ -1,0 +1,179 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		A10000010000000000000001 /* mod_shader_hotreload.c in Sources */ = {isa = PBXBuildFile; fileRef = A10000020000000000000001 /* mod_shader_hotreload.c */; };
+		A10000020000000000000001 /* mod_shader_hotreload.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../src/mod_shader_hotreload.c; sourceTree = "<group>"; };
+		A10000020000000000000002 /* libmod_shader_hotreload.dylib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = libmod_shader_hotreload.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000030000000000000001 /* Main */ = {
+			isa = PBXGroup;
+			children = (
+				A10000020000000000000001 /* mod_shader_hotreload.c */,
+				A10000030000000000000002 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A10000030000000000000002 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A10000020000000000000002 /* libmod_shader_hotreload.dylib */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A10000040000000000000001 /* mod_shader_hotreload */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A10000060000000000000002;
+			buildPhases = (
+				A10000050000000000000001 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = mod_shader_hotreload;
+			productName = mod_shader_hotreload;
+			productReference = A10000020000000000000002 /* libmod_shader_hotreload.dylib */;
+			productType = "com.apple.product-type.library.dynamic";
+		};
+		A10000050000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000010000000000000001 /* mod_shader_hotreload.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000060000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			buildConfigurationList = A10000060000000000000003;
+			compatibilityVersion = "Xcode 14.0";
+			mainGroup = A10000030000000000000001;
+			productRefGroup = A10000030000000000000002;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A10000040000000000000001 /* mod_shader_hotreload */,
+			);
+		};
+		A10000070000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_C_LANGUAGE_STANDARD = gnu11;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				EXECUTABLE_PREFIX = lib;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"ASS_BUILDING_MOD=1",
+				);
+				GCC_SYMBOLS_PRIVATE_EXTERN = YES;
+				FRAMEWORK_SEARCH_PATHS = ("../../prebuilt/ass-sdl", "../../install/ass-sdl", "/Library/Frameworks");
+				HEADER_SEARCH_PATHS = (
+					"../../prebuilt/ass-sdl/include",
+					"../../install/ass-sdl/include",
+					"$(PROJECT_DIR)/../meta",
+					"$(PROJECT_DIR)/../external/macos/sdl3_shadercross/include",
+					"$(PROJECT_DIR)/../../ass-sdk/include/ass",
+					"$(PROJECT_DIR)/../../ass-sdk/include/tx",
+					"$(PROJECT_DIR)/../../ass-sdk/include/third_party",
+					"$(PROJECT_DIR)/../../prebuilt/ass-sdk/include/ass",
+					"$(PROJECT_DIR)/../../prebuilt/ass-sdk/include/tx",
+					"$(PROJECT_DIR)/../../prebuilt/ass-sdk/include/third_party",
+					"$(PROJECT_DIR)/../../prebuilt/external/darwin/sdl3_shadercross/include",
+					"/Library/Frameworks/SDL3.framework/Headers",
+				);
+				LD_RUNPATH_SEARCH_PATHS = (
+					"@loader_path",
+					"/Library/Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(PROJECT_DIR)/../external/macos/sdl3_shadercross/lib",
+					"$(PROJECT_DIR)/../../ass-sdk/build-mac/build/$(CONFIGURATION)",
+					"$(PROJECT_DIR)/../../install/ass-sdk/lib",
+					"$(PROJECT_DIR)/../../prebuilt/ass-sdk/lib",
+					"$(PROJECT_DIR)/../../prebuilt/external/darwin/sdl3_shadercross/lib",
+				);
+				OTHER_LDFLAGS = (
+					"-lSDL3_shadercross",
+					"-lass-engine",
+					"-lass-ui",
+					"-framework",
+					"SDL3",
+					"-F/Library/Frameworks",
+				);
+				PRODUCT_NAME = mod_shader_hotreload;
+			};
+			name = Debug;
+		};
+		A10000070000000000000002 /* RelWithDebInfo */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_C_LANGUAGE_STANDARD = gnu11;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				EXECUTABLE_PREFIX = lib;
+				GCC_OPTIMIZATION_LEVEL = 2;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"ASS_BUILDING_MOD=1",
+				);
+				GCC_SYMBOLS_PRIVATE_EXTERN = YES;
+				FRAMEWORK_SEARCH_PATHS = ("../../prebuilt/ass-sdl", "../../install/ass-sdl", "/Library/Frameworks");
+				HEADER_SEARCH_PATHS = (
+					"../../prebuilt/ass-sdl/include",
+					"../../install/ass-sdl/include",
+					"$(PROJECT_DIR)/../meta",
+					"$(PROJECT_DIR)/../external/macos/sdl3_shadercross/include",
+					"$(PROJECT_DIR)/../../ass-sdk/include/ass",
+					"$(PROJECT_DIR)/../../ass-sdk/include/tx",
+					"$(PROJECT_DIR)/../../ass-sdk/include/third_party",
+					"$(PROJECT_DIR)/../../prebuilt/ass-sdk/include/ass",
+					"$(PROJECT_DIR)/../../prebuilt/ass-sdk/include/tx",
+					"$(PROJECT_DIR)/../../prebuilt/ass-sdk/include/third_party",
+					"$(PROJECT_DIR)/../../prebuilt/external/darwin/sdl3_shadercross/include",
+					"/Library/Frameworks/SDL3.framework/Headers",
+				);
+				LD_RUNPATH_SEARCH_PATHS = (
+					"@loader_path",
+					"/Library/Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(PROJECT_DIR)/../external/macos/sdl3_shadercross/lib",
+					"$(PROJECT_DIR)/../../ass-sdk/build-mac/build/$(CONFIGURATION)",
+					"$(PROJECT_DIR)/../../install/ass-sdk/lib",
+					"$(PROJECT_DIR)/../../prebuilt/ass-sdk/lib",
+					"$(PROJECT_DIR)/../../prebuilt/external/darwin/sdl3_shadercross/lib",
+				);
+				OTHER_LDFLAGS = (
+					"-lSDL3_shadercross",
+					"-lass-engine",
+					"-lass-ui",
+					"-framework",
+					"SDL3",
+					"-F/Library/Frameworks",
+				);
+				PRODUCT_NAME = mod_shader_hotreload;
+			};
+			name = RelWithDebInfo;
+		};
+		A10000060000000000000002 /* Build configuration list for PBXNativeTarget "mod_shader_hotreload" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000070000000000000001 /* Debug */,
+				A10000070000000000000002 /* RelWithDebInfo */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A10000060000000000000003 /* Build configuration list for PBXProject */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000070000000000000001 /* Debug */,
+				A10000070000000000000002 /* RelWithDebInfo */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+	};
+	rootObject = A10000060000000000000001 /* Project object */;
+}

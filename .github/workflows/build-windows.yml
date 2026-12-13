@@ -1,0 +1,96 @@
+name: build-windows
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      build_type:
+        description: "Build configuration"
+        type: choice
+        options: [ Debug, RelWithDebInfo ]
+        default: Debug
+
+permissions:
+  contents: write
+
+env:
+  BUILD_TYPE: ${{ github.event_name == 'workflow_dispatch' && inputs.build_type != '' && inputs.build_type || 'Debug' }}
+  VERBOSE: "1"
+  PROJECT: mod-shader-hotreload
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Resolve BUILD_TYPE for semver tags
+        if: ${{ github.ref_type == 'tag' }}
+        shell: bash
+        run: |
+          if [[ "${{ github.ref_name }}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([+-][0-9A-Za-z.-]+)?$ ]]; then
+            echo "BUILD_TYPE=RelWithDebInfo" >> "$GITHUB_ENV"
+          fi
+      - name: checkout ${{ github.event.repository.name }}
+        uses: actions/checkout@v7
+        with:
+          path: ${{ github.event.repository.name }}
+
+      - name: checkout ass
+        uses: actions/checkout@v7
+        with:
+          repository: ass-org/ass
+          path: ass
+
+      - name: Add MSBuild to PATH
+        uses: microsoft/setup-msbuild@v3
+
+      - name: doctor
+        working-directory: ass
+        shell: bash
+        run: python3 ./manage.py doctor "$PROJECT"
+
+      - name: setup
+        working-directory: ass
+        shell: bash
+        run: python3 ./manage.py setup "$PROJECT" --dist=portable
+
+      - name: build
+        working-directory: ass
+        shell: bash
+        run: python3 ./manage.py build "$PROJECT" --dist=portable
+
+      - name: test
+        working-directory: ass
+        shell: bash
+        run: python3 ./manage.py test "$PROJECT" --without-gpu
+
+      - name: install
+        working-directory: ass
+        shell: bash
+        run: python3 ./manage.py install "$PROJECT" --dist=portable
+
+      - name: bundle
+        working-directory: ass
+        shell: bash
+        run: |
+          FMT="dir"
+          if [ "${{ github.ref_type }}" = "tag" ]; then FMT="zip"; fi
+          python3 ./manage.py bundle "$PROJECT" --dist=portable --format="$FMT" --overwrite | grep "^ARTIFACT=" >> "$GITHUB_ENV"
+
+      - name: upload artifact
+        if: ${{ github.ref_type != 'tag' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.ARTIFACT }}
+          path: artifacts/${{ env.ARTIFACT }}
+          retention-days: ${{ env.BUILD_TYPE == 'RelWithDebInfo' && 90 || 5 }}
+
+      - name: publish release / prerelease
+        if: ${{ github.ref_type == 'tag' }}
+        uses: softprops/action-gh-release@v3
+        with:
+          files: artifacts/${{ env.ARTIFACT }}
+          prerelease: ${{ contains(github.ref_name, '-rc') }}
+          generate_release_notes: true

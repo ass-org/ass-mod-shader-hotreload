@@ -1,0 +1,6 @@
+{
+  "name": "Shader Hot-Reload",
+  "description": "Watches annotated .hlsl shaders and compiles them to SPIR-V, DXIL, and MSL for live hot-reload in ASS",
+  "author": "ASS Project Contributors",
+  "ui_modes": "setup"
+}

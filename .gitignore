@@ -1,0 +1,12 @@
+build-lin/
+build-win/obj/
+build-win/out/
+build-win/.vs/
+build-mac/Debug/
+build-mac/RelWithDebInfo/
+build-mac/build/
+external/
+*.swp
+*~
+__pycache__/
+meta/version.h
