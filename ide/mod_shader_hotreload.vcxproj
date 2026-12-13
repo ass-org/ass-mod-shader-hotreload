@@ -48,9 +48,12 @@
       <AdditionalLibraryDirectories>..\external\win64\sdl3_shadercross\lib;..\..\install\ass-sdk\lib;..\..\prebuilt\ass-sdk\lib;..\..\ass-sdk\build-win\out\$(Configuration);..\..\ass-sdl\build-win\stage\lib\x64;..\..\prebuilt\ass-sdl\lib\x64;..\..\prebuilt\external\win32\sdl3_shadercross\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <AdditionalDependencies>SDL3_shadercross.lib;ass-engine.lib;ass-ui.lib;SDL3.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
+    <PostBuildEvent>
+      <Command>if "%ASS_IN_MANAGE_BUILD%"=="" if exist "$(ProjectDir)..\..\ass\manage.py" python "$(ProjectDir)..\..\ass\manage.py" install mod-shader-hotreload</Command>
+    </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="..\src\mod_shader_hotreload.c" />
+    <ClCompile Include="..\src\mod_main.c" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="..\src\mod_shader_hotreload.rc" />

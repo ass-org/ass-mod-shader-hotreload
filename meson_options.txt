@@ -1,4 +1,0 @@
-option('ass_sdk_path', type : 'string', value : '', description : 'Path to the ass-sdk directory')
-option('ass_sdk_build_dir', type : 'string', value : 'build-lin', description : 'Build subdirectory inside ass-sdk')
-option('ass_build_dir', type : 'string', value : 'build-lin', description : 'Build subdirectory inside ../ass for mod staging')
-option('use_system_sdl3', type : 'boolean', value : false, description : 'Force system pkg-config sdl3 instead of ../ass/external/linux64/SDL3')

@@ -29,32 +29,15 @@ endif
 cc = meson.get_compiler('c')
 fs = import('fs')
 
-sdk_root = get_option('ass_sdk_path')
-sdk_build_dir = get_option('ass_sdk_build_dir')
-ass_build_dir = get_option('ass_build_dir')
-if sdk_root == ''
-  sdk_inc = include_directories('../ass-sdk/include/ass', '../ass-sdk/include/tx', '../ass-sdk/include/third_party')
-  sdk_lib_dirs = [
-    meson.current_source_dir() / '../ass-sdk' / sdk_build_dir,
-    meson.current_source_dir() / '../ass-sdk/build-lin/Debug',
-    meson.current_source_dir() / '../ass-sdk/build-lin/RelWithDebInfo',
-    meson.current_source_dir() / '../install/ass-sdk/lib',
-    meson.current_source_dir() / '../prebuilt/ass-sdk/lib',
-  ]
-else
-  sdk_inc = include_directories(sdk_root / 'include')
-  sdk_lib_dirs = [sdk_root / sdk_build_dir, sdk_root / 'lib']
-endif
+sdk_inc = include_directories('../ass-sdk/include')
+sdk_lib_dirs = [
+  meson.current_source_dir() / '../ass-sdk/build-lin/Debug',
+  meson.current_source_dir() / '../ass-sdk/build-lin/RelWithDebInfo',
+  meson.current_source_dir() / '../install/ass-sdk/lib',
+  meson.current_source_dir() / '../prebuilt/ass-sdk/lib',
+]
 
-sdl3_dir = meson.current_source_dir() / '../ass-desktop/external/linux64/SDL3'
-if not get_option('use_system_sdl3') and fs.is_dir(sdl3_dir)
-  sdl3_dep = declare_dependency(
-    include_directories : include_directories('../ass-desktop/external/linux64/SDL3/include'),
-    dependencies : [cc.find_library('SDL3', dirs : [sdl3_dir / 'lib'], required : true)]
-  )
-else
-  sdl3_dep = dependency('sdl3', required : true)
-endif
+sdl3_dep = dependency('sdl3', required : true)
 
 sc_candidates = [
   meson.current_source_dir() / 'external/linux64/sdl3_shadercross',
@@ -81,7 +64,7 @@ else
 endif
 
 deps = sdk_deps + [sdl3_dep, sc_dep]
-sources = files('src/mod_shader_hotreload.c')
+sources = files('src/mod_main.c')
 mod_inc_dirs = [sdk_inc, include_directories('meta')]
 
 mod_lib = shared_library('mod_shader_hotreload',
@@ -101,6 +84,6 @@ test_mod_shader_hotreload = executable('test_mod_shader_hotreload',
 test('unit',
   test_mod_shader_hotreload,
   args : [mod_lib.full_path()],
-  env : {'LD_LIBRARY_PATH': ':'.join(sdk_lib_dirs + [sdl3_dir / 'lib', sc_dir / 'lib'])},
+  env : {'LD_LIBRARY_PATH': ':'.join(sdk_lib_dirs + [sc_dir / 'lib'])},
   depends : [mod_lib],
 )

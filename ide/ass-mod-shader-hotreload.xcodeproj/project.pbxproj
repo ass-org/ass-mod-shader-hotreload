@@ -6,7 +6,7 @@
 	objectVersion = 56;
 	objects = {
 		A10000010000000000000001 /* mod_shader_hotreload.c in Sources */ = {isa = PBXBuildFile; fileRef = A10000020000000000000001 /* mod_shader_hotreload.c */; };
-		A10000020000000000000001 /* mod_shader_hotreload.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../src/mod_shader_hotreload.c; sourceTree = "<group>"; };
+		A10000020000000000000001 /* mod_shader_hotreload.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../src/mod_main.c; sourceTree = "<group>"; };
 		A10000020000000000000002 /* libmod_shader_hotreload.dylib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = libmod_shader_hotreload.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000030000000000000001 /* Main */ = {
 			isa = PBXGroup;
