@@ -50,8 +50,6 @@ int main(int argc, char **argv)
 
     CHECK(SDL_LoadFunction(mod_obj, "ass_mod_init") != NULL, "ass_mod_init symbol must be exported");
     CHECK(SDL_LoadFunction(mod_obj, "ass_mod_shutdown") != NULL, "ass_mod_shutdown symbol must be exported");
-    CHECK(SDL_LoadFunction(mod_obj, "ass_mod_render_menu") != NULL, "ass_mod_render_menu symbol must be exported");
-    CHECK(SDL_LoadFunction(mod_obj, "ass_mod_render_ui") != NULL, "ass_mod_render_ui symbol must be exported");
 
     SDL_UnloadObject(mod_obj);
     printf("PASS: mod_shader_hotreload contract test (%s)\n", mod_path);

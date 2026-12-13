@@ -79,9 +79,8 @@ def do_setup(context, proj, proj_dir: Path) -> None:
 
 
 def do_configure(context, proj, proj_dir: Path) -> None:
-    # Linux uses Meson; Windows (.sln/.vcxproj) and macOS (.xcodeproj) are committed native projects.
-    if context.host.sys_platform in ("linux", "steamrt"):
-        configure_native_project(context, proj, proj_dir, [])
+    # Generates VERSION + meta/version.h on all OSes; runs Meson on Linux (Win/macOS use committed ide/ projects).
+    configure_native_project(context, proj, proj_dir, [])
 
 
 def do_make(context, proj, proj_dir: Path) -> None:
