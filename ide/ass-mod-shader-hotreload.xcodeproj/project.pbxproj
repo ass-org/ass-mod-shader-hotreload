@@ -79,9 +79,6 @@
 					"$(PROJECT_DIR)/../../ass-sdk/include/ass",
 					"$(PROJECT_DIR)/../../ass-sdk/include/tx",
 					"$(PROJECT_DIR)/../../ass-sdk/include/third_party",
-					"$(PROJECT_DIR)/../../prebuilt/ass-sdk/include/ass",
-					"$(PROJECT_DIR)/../../prebuilt/ass-sdk/include/tx",
-					"$(PROJECT_DIR)/../../prebuilt/ass-sdk/include/third_party",
 					"$(PROJECT_DIR)/../../prebuilt/external/darwin/sdl3_shadercross/include",
 					"/Library/Frameworks/SDL3.framework/Headers",
 				);
@@ -92,8 +89,6 @@
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/../external/macos/sdl3_shadercross/lib",
 					"$(PROJECT_DIR)/../../ass-sdk/build-mac/build/$(CONFIGURATION)",
-					"$(PROJECT_DIR)/../../install/ass-sdk/lib",
-					"$(PROJECT_DIR)/../../prebuilt/ass-sdk/lib",
 					"$(PROJECT_DIR)/../../prebuilt/external/darwin/sdl3_shadercross/lib",
 				);
 				OTHER_LDFLAGS = (
@@ -129,9 +124,6 @@
 					"$(PROJECT_DIR)/../../ass-sdk/include/ass",
 					"$(PROJECT_DIR)/../../ass-sdk/include/tx",
 					"$(PROJECT_DIR)/../../ass-sdk/include/third_party",
-					"$(PROJECT_DIR)/../../prebuilt/ass-sdk/include/ass",
-					"$(PROJECT_DIR)/../../prebuilt/ass-sdk/include/tx",
-					"$(PROJECT_DIR)/../../prebuilt/ass-sdk/include/third_party",
 					"$(PROJECT_DIR)/../../prebuilt/external/darwin/sdl3_shadercross/include",
 					"/Library/Frameworks/SDL3.framework/Headers",
 				);
@@ -142,8 +134,6 @@
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/../external/macos/sdl3_shadercross/lib",
 					"$(PROJECT_DIR)/../../ass-sdk/build-mac/build/$(CONFIGURATION)",
-					"$(PROJECT_DIR)/../../install/ass-sdk/lib",
-					"$(PROJECT_DIR)/../../prebuilt/ass-sdk/lib",
 					"$(PROJECT_DIR)/../../prebuilt/external/darwin/sdl3_shadercross/lib",
 				);
 				OTHER_LDFLAGS = (

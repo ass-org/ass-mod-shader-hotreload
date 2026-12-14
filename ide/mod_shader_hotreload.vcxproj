@@ -40,12 +40,12 @@
       <WarningLevel>Level3</WarningLevel>
       <LanguageStandard_C>stdc11</LanguageStandard_C>
       <PreprocessorDefinitions>ASS_BUILDING_MOD=1;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>..\meta;..\external\win64\sdl3_shadercross\include;..\..\ass-sdk\include;..\..\ass-sdk\include\ass;..\..\ass-sdk\include\tx;..\..\ass-sdk\include\third_party;..\..\prebuilt\ass-sdk\include\ass;..\..\prebuilt\ass-sdk\include\tx;..\..\prebuilt\ass-sdk\include\third_party;..\..\ass-sdl\build-win\stage\include;..\..\prebuilt\ass-sdl\include;..\..\prebuilt\external\win32\sdl3_shadercross\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\meta;..\external\win64\sdl3_shadercross\include;..\..\ass-sdk\include;..\..\ass-sdk\include\ass;..\..\ass-sdk\include\tx;..\..\ass-sdk\include\third_party;..\..\ass-sdl\build-win\stage\include;..\..\prebuilt\ass-sdl\include;..\..\prebuilt\external\win32\sdl3_shadercross\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>..\external\win64\sdl3_shadercross\lib;..\..\install\ass-sdk\lib;..\..\prebuilt\ass-sdk\lib;..\..\ass-sdk\build-win\out\$(Configuration);..\..\ass-sdl\build-win\stage\lib\x64;..\..\prebuilt\ass-sdl\lib\x64;..\..\prebuilt\external\win32\sdl3_shadercross\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>..\external\win64\sdl3_shadercross\lib;..\..\ass-sdk\build-win\out\$(Configuration);..\..\ass-sdl\build-win\stage\lib\x64;..\..\prebuilt\ass-sdl\lib\x64;..\..\prebuilt\external\win32\sdl3_shadercross\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <AdditionalDependencies>SDL3_shadercross.lib;ass-engine.lib;ass-ui.lib;SDL3.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PostBuildEvent>
