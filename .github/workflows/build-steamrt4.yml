@@ -66,10 +66,10 @@ jobs:
 
       - name: bundle
         working-directory: ass
-        run: python3 ./manage.py bundle "$PROJECT" --dist=portable --format=zip --overwrite | grep "^ARTIFACT=" >> "$GITHUB_ENV"
+        run: python3 ./manage.py bundle "$PROJECT" --dist=portable --format=zip --overwrite | (grep "^ARTIFACT=" >> "$GITHUB_ENV" || true)
 
       - name: upload artifact
-        if: ${{ github.ref_type != 'tag' }}
+        if: ${{ github.ref_type != 'tag' && env.ARTIFACT != '' }}
         uses: actions/upload-artifact@v7
         with:
           name: ${{ env.ARTIFACT }}
@@ -78,7 +78,7 @@ jobs:
           retention-days: ${{ env.BUILD_TYPE == 'RelWithDebInfo' && 90 || 5 }}
 
       - name: publish release / prerelease
-        if: ${{ github.ref_type == 'tag' }}
+        if: ${{ github.ref_type == 'tag' && env.ARTIFACT != '' }}
         uses: softprops/action-gh-release@v3
         with:
           files: artifacts/${{ env.ARTIFACT }}
