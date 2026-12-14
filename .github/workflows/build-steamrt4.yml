@@ -29,6 +29,7 @@ jobs:
     steps:
       - name: Resolve BUILD_TYPE for semver tags
         if: ${{ github.ref_type == 'tag' }}
+        shell: bash
         run: |
           if [[ "${{ github.ref_name }}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([+-][0-9A-Za-z.-]+)?$ ]]; then
             echo "BUILD_TYPE=RelWithDebInfo" >> "$GITHUB_ENV"
