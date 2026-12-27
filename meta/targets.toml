@@ -1,0 +1,18 @@
+# Shared declarative build targets for ass-mod-shader-hotreload.
+# Consumed by meson.build (Linux) and scripts/manage_hooks.py (macOS / Windows) via load_targets().
+
+[common]
+include_dirs = [
+    "meta",
+]
+
+[targets.mod_shader_hotreload]
+name = "mod_shader_hotreload"
+kind = "mod"
+sources = [
+    "src/mod_main.c",
+]
+use_extra_lib_dirs = true
+darwin_libs = ["SDL3_shadercross"]
+win32_libs = ["SDL3_shadercross.lib"]
+win32_resources = ["src/mod_shader_hotreload.rc"]

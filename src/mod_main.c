@@ -17,7 +17,7 @@
 
 #include <SDL3/SDL.h>
 #include <SDL3_shadercross/SDL_shadercross.h>
-#include "ass_sdk.h"
+#include "ass/ass_sdk.h"
 
 #if defined(_WIN32)
 #define MOD_EXPORT __declspec(dllexport)

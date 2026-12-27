@@ -29,7 +29,6 @@ endif
 cc = meson.get_compiler('c')
 fs = import('fs')
 
-sdk_inc = include_directories('../ass-sdk/include')
 sdk_lib_dirs = [
   meson.current_source_dir() / '../ass-sdk/build-lin/Debug',
   meson.current_source_dir() / '../ass-sdk/build-lin/RelWithDebInfo',
@@ -57,15 +56,19 @@ sc_dep = declare_dependency(dependencies : [sc_lib], compile_args : ['-I' + (sc_
 ass_sdk_dep = dependency('ass-sdk', required : false)
 if ass_sdk_dep.found()
   sdk_deps = [ass_sdk_dep]
+  sdk_inc = []
 else
+  sdk_inc = [include_directories('../ass-sdk/include', '../ass-sdk/include/third_party')]
   ass_engine_stub = cc.find_library('ass-engine', dirs : sdk_lib_dirs, required : true)
   ass_ui_stub = cc.find_library('ass-ui', dirs : sdk_lib_dirs, required : true)
   sdk_deps = [ass_engine_stub, ass_ui_stub]
 endif
 
+_manage_py = '../ass/manage.py'
+sources = files(run_command('python3', _manage_py, 'targets', 'meta/targets.toml', 'mod_shader_hotreload', 'linux', check: true).stdout().strip().split('\n'))
+
 deps = sdk_deps + [sdl3_dep, sc_dep]
-sources = files('src/mod_main.c')
-mod_inc_dirs = [sdk_inc, include_directories('meta')]
+mod_inc_dirs = [include_directories('meta')] + sdk_inc
 
 mod_lib = shared_library('mod_shader_hotreload',
   sources,
