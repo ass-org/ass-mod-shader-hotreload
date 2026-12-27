@@ -48,6 +48,8 @@ int main(int argc, char **argv)
         return 1;
     }
 
+    CHECK(SDL_LoadFunction(mod_obj, "ass_mod_get_version") != NULL, "ass_mod_get_version symbol must be exported");
+    CHECK(SDL_LoadFunction(mod_obj, "ass_mod_get_abi_version") != NULL, "ass_mod_get_abi_version symbol must be exported");
     CHECK(SDL_LoadFunction(mod_obj, "ass_mod_init") != NULL, "ass_mod_init symbol must be exported");
     CHECK(SDL_LoadFunction(mod_obj, "ass_mod_shutdown") != NULL, "ass_mod_shutdown symbol must be exported");
 

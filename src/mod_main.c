@@ -18,23 +18,30 @@
 #include <SDL3/SDL.h>
 #include <SDL3_shadercross/SDL_shadercross.h>
 #include "ass/ass_sdk.h"
+#include "mod_version.h"
 
-#if defined(_WIN32)
-#define MOD_EXPORT __declspec(dllexport)
-#else
-#define MOD_EXPORT __attribute__((visibility("default")))
-#endif
-
-MOD_EXPORT int ass_mod_init(void *world)
+ASS_MOD_API uint32_t ass_mod_get_version(void)
 {
-    (void)world;
-    if (!SDL_ShaderCross_Init()) {
-        return -1;
-    }
-    return 0;
+    return ASS_VERSION_NUM(ASS_MOD_VERSION_MAJOR, ASS_MOD_VERSION_MINOR, ASS_MOD_VERSION_PATCH);
 }
 
-MOD_EXPORT void ass_mod_shutdown(void *world)
+ASS_MOD_API uint32_t ass_mod_get_abi_version(void)
+{
+    return ASS_SDK_ABI_VERSION;
+}
+
+ASS_MOD_API uint32_t ass_mod_init(ecs_world_t* world, ecs_entity_t mod_entity, const char* mod_dir)
+{
+    (void)world;
+    (void)mod_entity;
+    (void)mod_dir;
+    if (!SDL_ShaderCross_Init()) {
+        return ASS_MOD_FAILURE;
+    }
+    return ASS_MOD_SUCCESS;
+}
+
+ASS_MOD_API void ass_mod_shutdown(ecs_world_t* world)
 {
     (void)world;
     SDL_ShaderCross_Quit();
