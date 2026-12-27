@@ -58,7 +58,7 @@ if ass_sdk_dep.found()
   sdk_deps = [ass_sdk_dep]
   sdk_inc = []
 else
-  sdk_inc = [include_directories('../ass-sdk/include', '../ass-sdk/include/third_party')]
+  sdk_inc = [include_directories('../ass-sdk/include')]
   ass_engine_stub = cc.find_library('ass-engine', dirs : sdk_lib_dirs, required : true)
   ass_ui_stub = cc.find_library('ass-ui', dirs : sdk_lib_dirs, required : true)
   sdk_deps = [ass_engine_stub, ass_ui_stub]
